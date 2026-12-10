@@ -1,16 +1,16 @@
-def ft_garden_intro(name, height, age):
+def ft_garden_intro(name: str, height: float, age: int) -> None:
 
     print("=== Welcome to My Garden ===")
-    print("Plant: ", name)
-    print("Height: ", height)
-    print("Age: ", age)
+    print(f"Plant: {name}")
+    print(f"Height: {height} cm")
+    print(f"Age: {age} days")
     print("=== End of Program ===")
 
 
-def main():
+def main() -> None:
     name = 'Rose'
-    height = '25cm'
-    age = '30 days'
+    height = 25
+    age = 30
     ft_garden_intro(name, height, age)
 
 
