@@ -18,8 +18,9 @@ class Plant:
         print("Plant created: ", end="")
 
     def set_height(self, height: int) -> None:
-        if height > 0:
+        if height >= 0:
             self._height = height
+            self.height += self._height
             print(f"Height updated: {self.height}cm")
         else:
             print(f"{self.name}: Error, height can't be nagative", end='\n')
@@ -29,8 +30,9 @@ class Plant:
         self._height
 
     def set_age(self, days: int) -> None:
-        if days > 0:
+        if days >= 0:
             self._days = days
+            self.age += self._days
             print(f"Age updated: {self.age}cm")
         else:
             print(f"{self.name}: Error, age can't be nagative", end='\n')
