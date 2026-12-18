@@ -1,57 +1,68 @@
 class Plant:
-    def __init__(self, name: str, height: float, days: int) -> None:
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name
-        self._height = height
-        self._days = days
+        self.height = height
+        self.age = age
 
     def show(self) -> None:
-        print(f"{self.name}: {self._height}cm, {self._days} days old")
+        print(f"{self.name}: {self.height}cm, {self.age} days old")
 
-    def grow(self) -> None:
-        if self.name == "Rose":
-            round(self._height + 0.8, 1)
-        elif self.name == "Cactus":
-            round(self._height + 0.2, 1)
-        elif self.name == "Oak":
-            round(self._height + 0.1, 1)
-        elif self.name == "Fern":
-            round(self._height + 2.1, 1)
-        elif self.name == "Sunflower":
-            round(self._height + 1.2, 1)
+    def grow(self, difference: int) -> None:
+        self.height += difference
+        self.height = round(self.height, 1)
+
+    def aging(self, days: int) -> None:
+        self.age += days
+
+    def creation(self) -> None:
+        print("Plant created: ", end="")
+
+    def set_height(self, height: int) -> None:
+        if height > 0:
+            self._height = height
+            print(f"Height updated: {self.height}cm")
         else:
-            raise ValueError(f"Unknown plant: {self.name}")
+            print(f"{self.name}: Error, height can't be nagative", end='\n')
+            print("Height update rejected")
 
-    def age(self) -> None:
-        self._days += 1
-
-    def set_height() -> None:
-        self._height = 31
-
-    def get_height() -> None:
+    def get_height(self) -> None:
         self._height
 
-    def set_age() -> None:
-        self._days = 31
+    def set_age(self, days: int) -> None:
+        if days > 0:
+            self._days = days
+            print(f"Age updated: {self.age}cm")
+        else:
+            print(f"{self.name}: Error, age can't be nagative", end='\n')
+            print("Height update rejected")
 
-    def get_age() -> None:
+    def get_age(self) -> None:
         self._days
+
+    def current(self) -> None:
+        print("Current state: ", end="")
 
 
 def main() -> None:
-    # plants = [
-    #     Plant('Rose', 30, 30),
-    #     Plant('Sunflower', 80, 45),
-    #     Plant('Cactus', 15, 1322),
-    #     Plant('Oak', 6, 33),
-    #     Plant('Fern', 123, 65),
-    # ]
+    # sunflower = Plant('Sunflower', 80, 45)
+    # cactus = Plant('Cactus', 15, 1322)
+    # oak = Plant('Oak', 6, 33)
+    # fern = Plant('Fern', 123, 65)
+
+    print("=== Plant Security System ===")
     rose = Plant('Rose', 30, 12)
-    rose.set_height(31)
+    rose.creation()
+    rose.show()
+    print()
+    rose.set_height(3)
+    rose.set_age(13)
+    print()
+    rose.set_height(-3)
+    rose.set_age(-8)
+    print()
+    rose.current()
+    rose.show()
 
-
-    print("=== Plant Factory Output ===")
-    for plant in plants:
-        plant.show()
 
 
 if __name__ == "__main__":
