@@ -66,6 +66,5 @@ def main() -> None:
     rose.show()
 
 
-
 if __name__ == "__main__":
     main()
