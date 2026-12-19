@@ -18,7 +18,7 @@ class Plant:
     def creation(self) -> None:
         print("Plant created: ", end="")
 
-    def set_height(self, height: int) -> None:
+    def set_height(self, height: float) -> None:
         if height >= 0:
             self._height = height
             self.height += self._height
@@ -46,7 +46,7 @@ class Plant:
         print("Current state: ", end="")
     
 class Flower(Plant):
-    def __init__(self, name: str, height: int, age: int, color: str, bloom: bool) -> None:
+    def __init__(self, name: str, height: float, age: int, color: str, bloom: bool) -> None:
         super().__init__(name, height, age) 
         self.color = color
         self.bloom = bloom   
@@ -62,12 +62,12 @@ class Flower(Plant):
         
 
 class Tree(Plant):
-    def __init__(self, name: str, height: int, age: int, trunk_dia: int, shade: bool) -> None:
+    def __init__(self, name: str, height: float, age: int, trunk_dia: int, shade: bool) -> None:
         super().__init__(name, height, age)
         self.trunk_dia = trunk_dia
         self.shade = shade
 
-    def shading(self, shade: bool, height: int, trunk_dia: int):
+    def shading(self, shade: bool):
         if (shade == 0):
             print("tree does not produce shade")
         elif (shade == 1):
@@ -89,25 +89,26 @@ class Vegetable(Plant):
         print(f"Nutritional value: {nutri}")
 
 if __name__ == "__main__":
-    flower = Flower('Rose', 15.0, 10, 'blue', 0)
-    tree = Tree('Oak', 200.0, 365, 5, 0)
+    flower = Flower('Rose', 15.0, 10, 'blue', False)
+    tree = Tree('Oak', 200.0, 365, 5, False)
     veggie = Vegetable('Tomato', 5.0, 10, 'spring', 0)
 
     print("=== Garden Plant Types ===")
     print("===Flower")
     flower.show()
     flower.paint('red')
-    flower.blooming(0)
+    flower.blooming(False)
     print(f"[asking the {flower.name} to bloom]")
     flower.show()
     flower.paint('red')
-    flower.blooming(1)
+    flower.blooming(True)
 
     print("")
     print("===Tree")
     tree.show()
     tree.size(5)
     print(f"[asking the {tree.name} to produce shadeto]")
+    tree.shading(True, )
 
     print("")
     print("===Vegetable")
