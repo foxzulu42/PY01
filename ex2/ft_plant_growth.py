@@ -10,7 +10,7 @@ class Plant:
     def grow(self, difference: int) -> None:
         self.height += difference
         self.height = round(self.height, 1)
-        
+
     def aging(self, days: int) -> None:
         self.age += days
 
@@ -19,7 +19,7 @@ if __name__ == "__main__":
     days = 1
     duration = int(8)
     growing = float(0.8)
-    
+
     plant_1 = Plant('Rose', 25, 30)
     plant_2 = Plant('Sunflower', 80, 45)
     plant_3 = Plant('Cactus', 15, 150)
