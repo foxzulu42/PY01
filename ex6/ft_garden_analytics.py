@@ -75,9 +75,9 @@ class Flower(Plant):
 
     def blooming(self, bloom):
         if (bloom == 1):
-            print("Rose is blooming beautifully")
+            print(f"{self.name} is blooming beautifully")
         elif (bloom == 0):
-            print("Rose has not bloomed yet")
+            print(f"{self.name} has not bloomed yet")
 
     def paint(self, color: str):
         print(f"Color: {color}")
@@ -129,6 +129,7 @@ class Vegetable(Plant):
 
 if __name__ == "__main__":
     flower = Flower('Rose', 15.0, 10, 0, 0, 0, 'green', False)
+    sunflower = Flower('Sunflower', 80.0, 45, 0, 0, 0, 'green', False)
     tree = Tree('Oak', 200.0, 365, 0, 0, 0, 5.0, False, 0)
     veggie = Vegetable('Tomato', 5.0, 10, 0, 0, 0, 'spring', 0)
 
@@ -165,5 +166,19 @@ if __name__ == "__main__":
     print(f"Stats: {tree.grown} grow, {tree.aged} age,", end="")
     print(f"{tree.shown} show\n {tree.shaded} Shade")
     tree.shading(True)
+
+    print("\n=== Seed")
+    sunflower.show()
+    sunflower.paint('yellow')
+    sunflower.blooming(False)
+    print(f"[make {sunflower.name} grow, age and bloom]")
+    sunflower.grow(30)
+    sunflower.aging(20)
+    sunflower.show()
+    sunflower.paint('yellow')
+    sunflower.blooming(True)
+    print(f"[statistics for {sunflower.name}]")
+    print(f"Stats: {sunflower.grown} grow, {sunflower.aged} age, ", end="")
+    print(f"{sunflower.shown} show")
 
     Vegetable.tbd(3)
