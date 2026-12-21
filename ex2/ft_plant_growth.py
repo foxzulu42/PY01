@@ -7,7 +7,7 @@ class Plant:
     def show(self) -> None:
         print(f"{self.name}: {self.height}cm, {self.age} days old")
 
-    def grow(self, difference: int) -> None:
+    def grow(self, difference: float) -> None:
         self.height += difference
         self.height = round(self.height, 1)
 
@@ -20,9 +20,9 @@ if __name__ == "__main__":
     duration = int(8)
     growing = float(0.8)
 
-    plant_1 = Plant('Rose', 25, 30)
-    plant_2 = Plant('Sunflower', 80, 45)
-    plant_3 = Plant('Cactus', 15, 150)
+    plant_1 = Plant('Rose', 25.0, 30)
+    plant_2 = Plant('Sunflower', 80.0, 45)
+    plant_3 = Plant('Cactus', 15.0, 150)
     print("=== Garden Plant Growth ===")
 
     for days in range(duration):

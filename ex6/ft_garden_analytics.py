@@ -1,6 +1,6 @@
 class Plant:
     def __init__(self, name: str, height: float,
-                 age: int, grown: int, aged: int,
+                 age: int, grown: float, aged: int,
                  shown: int) -> None:
         self.name = name
         self.height = height
@@ -13,7 +13,7 @@ class Plant:
         print(f"{self.name}: {self.height}cm, {self.age} days old")
         self.shown += 1
 
-    def grow(self, difference: int) -> None:
+    def grow(self, difference: float) -> None:
         self.height += difference
         self.height = round(self.height, 1)
         self.grown += 1
@@ -34,8 +34,8 @@ class Plant:
             print(f"{self.name}: Error, height can't be nagative", end='\n')
             print("Height update rejected")
 
-    def get_height(self) -> None:
-        self._height
+    def get_height(self) -> float:
+        return self._height
 
     def set_age(self, days: int) -> None:
         if days >= 0:
@@ -46,8 +46,8 @@ class Plant:
             print(f"{self.name}: Error, age can't be nagative", end='\n')
             print("Height update rejected")
 
-    def get_age(self) -> None:
-        self._days
+    def get_age(self) -> int:
+        return self._days
 
     def current(self) -> None:
         print("Current state: ", end="")
@@ -57,43 +57,51 @@ class Plant:
         print(f"Is {age} days more than a year?", end="")
         if age < 365:
             print("-> False")
-        if age >= 365:
+        elif age >= 365:
             print("-> True")
 
     @classmethod
-    def tbd(cls, age: int) -> None:
-        print(f"{cls.__name__}, age {age}")
+    def tbd(cls, name: str = "unknown plant",
+            height: float = 0.0, age: int = 0,
+            grown: float = 0, aged: int = 0, shown: int = 0) -> "Plant":
+        return cls(name, height, age, grown, aged, shown)
 
 
 class Flower(Plant):
     def __init__(self, name: str, height: float, age: int,
-                 grown: int, aged: int, shown: int,
+                 grown: float, aged: int, shown: int,
                  color: str, bloom: bool) -> None:
         super().__init__(name, height, age, grown, aged, shown)
         self.color = color
         self.bloom = bloom
 
-    def blooming(self, bloom):
-        if (bloom == 1):
-            print(f"{self.name} is blooming beautifully")
-        elif (bloom == 0):
-            print(f"{self.name} has not bloomed yet")
-
     def paint(self, color: str):
         print(f"Color: {color}")
 
-    class Seed:
-        def __init__(self, name: str, height: float, age: int,
-                     grown: int, aged: int, shown: int,
-                     color: str, bloom: bool, seeds: int) -> None:
-            super().__init__(name, height, age,
-                             grown, aged, shown, color, bloom)
+
+class Seed(Flower):
+    def __init__(self, name: str, height: float, age: int,
+                 grown: float, aged: int, shown: int,
+                 color: str, bloom: bool) -> None:
+        super().__init__(name, height, age,
+                         grown, aged, shown, color, bloom)
+        self.seeds: int = 0
+
+    def blooming(self, bloom) -> None:  # moved from Flower-class
+        if (bloom == 1):
+            print(f"{self.name} is blooming beautifully")
+            self.seeds += 50
+        elif (bloom == 0):
+            print(f"{self.name} has not bloomed yet")
+
+    def seedout(self) -> None:
+        print(f"Seeds:  {self.seeds}")
 
 
 class Tree(Plant):
     def __init__(self, name: str, height: float, age: int,
                  grown: int, aged: int, shown: int,
-                 trunk_dia: int, shade: bool, shaded: int) -> None:
+                 trunk_dia: float, shade: bool, shaded: int) -> None:
         super().__init__(name, height, age, grown, aged, shown)
         self.trunk_dia = trunk_dia
         self.shade = shade
@@ -103,11 +111,11 @@ class Tree(Plant):
         if (shade == 0):
             print("tree does not produce shade")
         elif (shade == 1):
-            print("Tree Oak now produces a shade", end="")
+            print("Tree Oak now produces a shade ", end="")
             print(f"of {self.height}cm, long and {self.trunk_dia}cm wide.")
             self.shaded += 1
 
-    def size(self, trunk_dia: int):
+    def size(self, trunk_dia: float):
         self.trunk_dia = trunk_dia
         print(f"Trunk diameter: {self.trunk_dia}cm")
 
@@ -127,58 +135,64 @@ class Vegetable(Plant):
         print(f"Nutritional value: {nutri}")
 
 
-if __name__ == "__main__":
-    flower = Flower('Rose', 15.0, 10, 0, 0, 0, 'green', False)
-    sunflower = Flower('Sunflower', 80.0, 45, 0, 0, 0, 'green', False)
-    tree = Tree('Oak', 200.0, 365, 0, 0, 0, 5.0, False, 0)
-    veggie = Vegetable('Tomato', 5.0, 10, 0, 0, 0, 'spring', 0)
+def statistics(self, shaded=None) -> None:
+    print(f"[statistics for {self.name}]")
+    print(f"Stats: {self.grown} grow, ", end="")
+    print(f"{self.aged} age, {self.shown} show")
+    if (shaded is not None):
+        print(f"{self.shaded} shade")
 
-    print("=== Garden Statistics ===")
 
-    print("=== Check year-old")
-    Plant.agecheck(Flower, 30)
-    Plant.agecheck(Flower, 367)
+def main() -> None:
+    if __name__ == "__main__":
+        flower = Seed('Rose', 15.0, 10, 0, 0, 0, 'green', False)
+        sunflower = Seed('Sunflower', 80.0, 45, 0, 0, 0, 'green', False)
+        tree = Tree('Oak', 200.0, 365, 0, 0, 0, 5.0, False, 0)
 
-    print("\n=== Flower")
-    flower.show()
-    flower.paint('red')
-    flower.blooming(False)
-    print(f"[statistics for {flower.name}]")
-    print(f"Stats: {flower.grown} grow,", end="")
-    print(f"{flower.aged} age, {flower.shown} show")
-    print(f"[asking the {flower.name} to grow and bloom]")
-    flower.grow(10)
-    flower.blooming(True)
-    flower.show()
-    flower.paint('red')
-    print(f"[statistics for {flower.name}]")
-    print(f"Stats: {flower.grown} grow,", end="")
-    print(f"{flower.aged} age, {flower.shown} show")
+        print("=== Garden Statistics ===")
 
-    print("\n=== Tree")
-    tree.show()
-    tree.size(10)
-    print(f"[statistics for {tree.name}]")
-    print(f"Stats: {tree.grown} grow, {tree.aged} age,", end="")
-    print(f"{tree.shown} show\n {tree.shaded} Shade")
-    tree.shading(True)
-    print(f"[statistics for {tree.name}]")
-    print(f"Stats: {tree.grown} grow, {tree.aged} age,", end="")
-    print(f"{tree.shown} show\n {tree.shaded} Shade")
-    tree.shading(True)
+        print("=== Check year-old")
+        Plant.agecheck(Flower, 30)
+        Plant.agecheck(Flower, 367)
 
-    print("\n=== Seed")
-    sunflower.show()
-    sunflower.paint('yellow')
-    sunflower.blooming(False)
-    print(f"[make {sunflower.name} grow, age and bloom]")
-    sunflower.grow(30)
-    sunflower.aging(20)
-    sunflower.show()
-    sunflower.paint('yellow')
-    sunflower.blooming(True)
-    print(f"[statistics for {sunflower.name}]")
-    print(f"Stats: {sunflower.grown} grow, {sunflower.aged} age, ", end="")
-    print(f"{sunflower.shown} show")
+        print("\n=== Flower")
+        flower.show()
+        flower.paint('red')
+        flower.blooming(False)
+        statistics(flower)
+        print(f"[asking the {flower.name} to grow and bloom]")
+        flower.grow(10)
+        flower.blooming(True)
+        flower.show()
+        flower.paint('red')
+        statistics(flower)
 
-    Vegetable.tbd(3)
+        print("\n=== Tree")
+        tree.show()
+        tree.size(10)
+        statistics(tree, 0)
+        print(f"[asking the {tree.name} to produce shade]")
+        tree.shading(True)
+        statistics(tree, 1)
+
+        print("\n=== Seed")
+        sunflower.show()
+        sunflower.paint('yellow')
+        sunflower.blooming(False)
+        sunflower.seedout()
+        print(f"[make {sunflower.name} grow, age and bloom]")
+        sunflower.grow(30)
+        sunflower.aging(20)
+        sunflower.show()
+        sunflower.paint('yellow')
+        sunflower.blooming(True)
+        sunflower.seedout()
+        statistics(sunflower)
+
+        print("\n=== Anonymous")
+        tbd = Plant.tbd()
+        tbd.show()
+        statistics(tbd)
+
+
+main()

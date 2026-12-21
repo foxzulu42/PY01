@@ -26,8 +26,8 @@ class Plant:
             print(f"{self.name}: Error, height can't be nagative", end='\n')
             print("Height update rejected")
 
-    def get_height(self) -> None:
-        self._height
+    def get_height(self) -> float:
+        return self._height
 
     def set_age(self, days: int) -> None:
         if days >= 0:
@@ -38,8 +38,8 @@ class Plant:
             print(f"{self.name}: Error, age can't be nagative", end='\n')
             print("Height update rejected")
 
-    def get_age(self) -> None:
-        self._days
+    def get_age(self) -> int:
+        return self._days
 
     def current(self) -> None:
         print("Current state: ", end="")
@@ -64,7 +64,7 @@ class Flower(Plant):
 
 class Tree(Plant):
     def __init__(self, name: str, height: float, age: int,
-                 trunk_dia: int, shade: bool) -> None:
+                 trunk_dia: float, shade: bool) -> None:
         super().__init__(name, height, age)
         self.trunk_dia = trunk_dia
         self.shade = shade
@@ -73,10 +73,10 @@ class Tree(Plant):
         if (shade == 0):
             print("tree does not produce shade")
         elif (shade == 1):
-            print("Tree Oak now produces a shade of", end="")
+            print("Tree Oak now produces a shade of ", end="")
             print(f"{self.height}cm long and {self.trunk_dia}cm wide.")
 
-    def size(self, trunk_dia: int):
+    def size(self, trunk_dia: float):
         self.trunk_dia = trunk_dia
         print(f"Trunk diameter: {self.trunk_dia}cm")
 
@@ -113,7 +113,7 @@ if __name__ == "__main__":
     print("")
     print("===Tree")
     tree.show()
-    tree.size(5)
+    tree.size(5.0)
     print(f"[asking the {tree.name} to produce shade]")
     tree.shading(True, )
 
@@ -122,10 +122,10 @@ if __name__ == "__main__":
     veggie.show()
     veggie.harvest('April')
     veggie.nutrition(0)
-
-    print(f"[make {veggie.name} grow and age for 20 days]")
-    veggie.grow(37)
-    veggie.aging(10)
+    tomatoage: int = 20
+    print(f"[make {veggie.name} grow and age for {tomatoage} days]")
+    veggie.grow(42)
+    veggie.aging(tomatoage)
     veggie.show()
-    veggie.harvest('May')
+    veggie.harvest('April')
     veggie.nutrition(20)
