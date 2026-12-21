@@ -43,7 +43,6 @@ class Plant:
             print("Height cant decrease")
         else:
             self.grow(height - self._height)
-            print(f"Height updated: {self._height}cm")
 
     def get_height(self) -> float:
         return self._height
@@ -56,7 +55,6 @@ class Plant:
             print("Age cant decrease")
         else:
             self.aging(days - self._age)
-            print(f"Age updated: {self._age}cm")
 
     def get_age(self) -> int:
         return self._age
@@ -68,12 +66,12 @@ class Plant:
     def agecheck(self, age: int) -> None:
         print(f"Is {age} days more than a year?", end="")
         if age < 365:
-            print("-> False")
+            print(" -> False")
         elif age >= 365:
-            print("-> True")
+            print(" -> True")
 
     @classmethod
-    def tbd(cls, name: str = "unknown plant",
+    def tbd(cls, name: str = "Unknown plant",
             height: float = 0.0, age: int = 0,
             ) -> "Plant":
         return cls(name, height, age)
@@ -99,8 +97,8 @@ class Seed(Flower):
 
     def blooming(self, bloom) -> None:  # moved from Flower-class
         if (bloom == 1):
-            print(f"{self.name} is blooming beautifully")
-            self.seeds += 50
+            print(f"{self.name} is blooming beautifully!")
+            self.seeds += 42
         elif (bloom == 0):
             print(f"{self.name} has not bloomed yet")
 
@@ -119,7 +117,7 @@ class Tree(Plant):
         if (shade == 0):
             print("tree does not produce shade")
         elif (shade == 1):
-            print("Tree Oak now produces a shade ", end="")
+            print(f"Tree {self.name} now produces a shade of ", end="")
             print(f"of {self._height}cm, long and {self.trunk_dia}cm wide.")
             self.stats.shaded += 1
 
@@ -168,9 +166,8 @@ def main() -> None:
         flower.paint('red')
         flower.blooming(False)
         show_stats(flower)
-        print(f"[asking the {flower.name} to grow and bloom]")
-        flower.set_height(40)
-        flower.set_height(0)
+        print(f"[asking the {flower.name.lower()} to grow and bloom]")
+        flower.set_height(23)
         flower.blooming(True)
         flower.show()
         flower.paint('red')
@@ -178,9 +175,9 @@ def main() -> None:
 
         print("\n=== Tree")
         tree.show()
-        tree.size(10)
+        tree.size(5.0)
         show_stats(tree, False)
-        print(f"[asking the {tree.name} to produce shade]")
+        print(f"[asking the {tree.name.lower()} to produce shade]")
         tree.shading(True)
         show_stats(tree, True)
 
@@ -189,9 +186,9 @@ def main() -> None:
         sunflower.paint('yellow')
         sunflower.blooming(False)
         sunflower.seedout()
-        print(f"[make {sunflower.name} grow, age and bloom]")
-        sunflower.set_height(100)
-        sunflower.set_age(20)
+        print(f"[make {sunflower.name.lower()} grow, age and bloom]")
+        sunflower.set_height(110)
+        sunflower.set_age(65)
         sunflower.show()
         sunflower.paint('yellow')
         sunflower.blooming(True)

@@ -24,11 +24,11 @@ if __name__ == "__main__":
     plant_2 = Plant('Sunflower', 80.0, 45)
     plant_3 = Plant('Cactus', 15.0, 150)
     print("=== Garden Plant Growth ===")
-
+    plant_1.show()
     for days in range(duration):
-        plant_3.grow(growing)
-        plant_3.aging(1)
         if (days > 0):
+            plant_1.grow(growing)
+            plant_1.aging(1)
             print(f"=== Day {days} ===")
-        plant_3.show()
-    print("=== Growth this week: ===", round(duration * growing, 1))
+            plant_1.show()
+    print(f"Growth this week: {round((duration - 1) * growing, 1)}cm")

@@ -44,7 +44,7 @@ class Plant:
             print("Age cant decrease")
         else:
             self.aging(days - self._age)
-            print(f"Age updated: {self._age}cm")
+            print(f"Age updated: {self._age} days")
 
     def get_age(self) -> int:
         return self._age
@@ -64,8 +64,8 @@ if __name__ == "__main__":
     rose.creation()
     rose.show()
     print()
-    rose.set_height(50)
-    rose.set_age(20)
+    rose.set_height(25)
+    rose.set_age(30)
     print()
     rose.set_height(-3)
     rose.set_age(-8)

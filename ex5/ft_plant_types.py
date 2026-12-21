@@ -31,7 +31,6 @@ class Plant:
             print("Height cant decrease")
         else:
             self.grow(height - self._height)
-            print(f"Height updated: {self._height}cm")
 
     def get_height(self) -> float:
         return self._height
@@ -44,7 +43,6 @@ class Plant:
             print("Age cant decrease")
         else:
             self.aging(days - self._age)
-            print(f"Age updated: {self._age}cm")
 
     def get_age(self) -> int:
         return self._age
@@ -62,7 +60,7 @@ class Flower(Plant):
 
     def blooming(self, bloom):
         if (bloom == 1):
-            print("Rose is blooming beautifully")
+            print("Rose is blooming beautifully!")
         elif (bloom == 0):
             print("Rose has not bloomed yet")
 
@@ -81,7 +79,7 @@ class Tree(Plant):
         if (shade == 0):
             print("tree does not produce shade")
         elif (shade == 1):
-            print("Tree Oak now produces a shade of ", end="")
+            print(f"Tree {self.name} now produces a shade of ", end="")
             print(f"{self._height}cm long and {self.trunk_dia}cm wide.")
 
     def size(self, trunk_dia: float):
@@ -109,30 +107,29 @@ if __name__ == "__main__":
     veggie = Vegetable('Tomato', 5.0, 10, 'spring', 0)
 
     print("=== Garden Plant Types ===")
-    print("===Flower")
+    print("=== Flower")
     flower.show()
     flower.paint('red')
     flower.blooming(False)
-    print(f"[asking the {flower.name} to bloom]")
+    print(f"[asking the {flower.name.lower()} to bloom]")
     flower.show()
     flower.paint('red')
     flower.blooming(True)
 
-    print("")
-    print("===Tree")
+    print("\n===Tree")
     tree.show()
     tree.size(5.0)
-    print(f"[asking the {tree.name} to produce shade]")
+    print(f"[asking the {tree.name.lower()} to produce shade]")
     tree.shading(True, )
 
-    print("")
-    print("===Vegetable")
+    print("\n===Vegetable")
     veggie.show()
     veggie.harvest('April')
     veggie.nutrition(0)
-    tomatoage: int = 20
-    print(f"[make {veggie.name} grow and age for {tomatoage} days]")
-    veggie.set_height(42)
+    tomatoage: int = 30
+    print(f"[make {veggie.name.lower()} grow and age for "
+          f"{tomatoage - veggie.get_age()} days]")
+    veggie.set_height(47)
     veggie.set_age(tomatoage)
     veggie.show()
     veggie.harvest('April')
