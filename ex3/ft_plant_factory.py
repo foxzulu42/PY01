@@ -20,11 +20,11 @@ class Plant:
 
 if __name__ == "__main__":
     plants = [
-        Plant('Rose', 32, 30),
-        Plant('Sunflower', 80, 45),
-        Plant('Cactus', 15, 1322),
-        Plant('Oak', 6, 33),
-        Plant('Fern', 123, 65),
+        Plant('Rose', 25.0, 30),
+        Plant('Oak', 200.0, 365),
+        Plant('Cactus', 5.0, 90),
+        Plant('Sunflower', 80.0, 45),
+        Plant('Fern', 15.0, 120),
     ]
 
     print("=== Plant Factory Output ===")
