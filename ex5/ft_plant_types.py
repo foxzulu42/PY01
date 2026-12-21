@@ -8,16 +8,10 @@ class Plant:
         print(f"{self.name}: {self._height}cm, {self._age} days old")
 
     def grow(self, difference: float) -> None:
-        if (difference < 0):
-            print("invalid input into grow")
-            return
         self._height += difference
         self._height = round(self._height, 1)
 
     def aging(self, days: int) -> None:
-        if (days < 0):
-            print("invalid input into aging")
-            return
         self._age += days
 
     def creation(self) -> None:
@@ -66,7 +60,7 @@ class Flower(Plant):
         elif (self.blooming is False):
             print(f"{self.name} has not bloomed yet")
 
-    def bloom(self, bloom: bool):
+    def bloom(self, bloom: bool) -> None:
         self.blooming = bloom
 
 
@@ -75,16 +69,24 @@ class Tree(Plant):
                  trunk_dia: float, shade: bool) -> None:
         super().__init__(name, _height, age)
         self.trunk_dia = trunk_dia
-        self.shade = shade
+        self.set_shade(shade)
 
     def show(self) -> None:
         super().show()
         print(f"Trunk diameter: {self.trunk_dia}cm")
 
+    def set_shade(self, shade: bool) -> None:
+        self.shade = shade
+
+    def get_shade(self) -> bool:
+        return self.shade
+
     def shading(self, shading: bool) -> None:
-        if (self.shade is False):
+        self.set_shade(shading)
+
+        if (self.shade == 0):
             print("tree does not produce shade")
-        elif (self.shade is True):
+        elif (shading == 1):
             print(f"Tree {self.name} now produces a shade of ", end="")
             print(f"{self._height}cm long and {self.trunk_dia}cm wide.")
 
@@ -101,8 +103,8 @@ class Vegetable(Plant):
         print(f"Harvest season: {self.harvest_season}")
         print(f"Nutritional value: {self.nutri}")
 
-    def upnutri(self) -> None:
-        self.nutri = self.nutri + 20
+    def set_nutri(self, nutri: int) -> None:
+        self.nutri = self.nutri + nutri
 
 
 if __name__ == "__main__":
@@ -129,6 +131,5 @@ if __name__ == "__main__":
           f"{tomatoage - veggie.get_age()} days]")
     veggie.set_height(47)
     veggie.set_age(tomatoage)
-    veggie.upnutri()
-    veggie.show()
+    veggie.set_nutri(20)
     veggie.show()
