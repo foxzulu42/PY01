@@ -60,7 +60,7 @@ class Flower(Plant):
         elif (self.blooming is False):
             print(f"{self.name} has not bloomed yet")
 
-    def bloom(self, bloom: bool) -> None:
+    def set_blooming(self, bloom: bool) -> None:
         self.blooming = bloom
 
 
@@ -77,52 +77,51 @@ class Tree(Plant):
 
     def set_shade(self, shade: bool) -> None:
         self.shade = shade
+        if shade:
+            print(f"Tree {self.name} now produces a shade of ", end="")
+            print(f"{self._height}cm long and {self.trunk_dia}cm wide.")
 
     def get_shade(self) -> bool:
         return self.shade
 
-    def shading(self, shading: bool) -> None:
-        self.set_shade(shading)
-
-        if (self.shade == 0):
-            print("tree does not produce shade")
-        elif (shading == 1):
-            print(f"Tree {self.name} now produces a shade of ", end="")
-            print(f"{self._height}cm long and {self.trunk_dia}cm wide.")
-
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float, age: int,
-                 harvest_season: str, nutri: int) -> None:
+                 harvest_season: str, nv: int) -> None:
         super().__init__(name, height, age)
         self.harvest_season = harvest_season
-        self.nutri = nutri
+        self.nv = 0
 
     def show(self) -> None:
         super().show()
         print(f"Harvest season: {self.harvest_season}")
-        print(f"Nutritional value: {self.nutri}")
+        print(f"Nutritional value: {self.nv}")
 
-    def set_nutri(self, nutri: int) -> None:
-        self.nutri = self.nutri + nutri
+    def grow(self, difference: float) -> None:
+        super().grow(difference)
+        self.nv += 10
+
+    def aging(self, days: int) -> None:
+        super().aging(days)
+        self.nv += 10
 
 
 if __name__ == "__main__":
     flower = Flower('Rose', 15.0, 10, 'red', False)
-    tree = Tree('Oak', 200.0, 365, 5, False)
+    tree = Tree('Oak', 200.0, 365, 5.0, False)
     veggie = Vegetable('Tomato', 5.0, 10, 'April', 0)
 
     print("=== Garden Plant Types ===")
     print("=== Flower")
     flower.show()
-    print(f"[Asking the {flower.name} to bloom]")
-    flower.bloom(True)
+    print(f"[asking the {flower.name} to bloom]")
+    flower.set_blooming(True)
     flower.show()
 
     print("\n=== Tree")
     tree.show()
     print(f"[asking the {tree.name.lower()} to produce shade]")
-    tree.shading(True)
+    tree.set_shade(True)
 
     print("\n=== Vegetable")
     veggie.show()
@@ -131,5 +130,4 @@ if __name__ == "__main__":
           f"{tomatoage - veggie.get_age()} days]")
     veggie.set_height(47)
     veggie.set_age(tomatoage)
-    veggie.set_nutri(20)
     veggie.show()
