@@ -8,10 +8,16 @@ class Plant:
         print(f"{self.name}: {self._height}cm, {self._age} days old")
 
     def grow(self, difference: float) -> None:
+        if (difference < 0):
+            print("invalid input into grow")
+            return
         self._height += difference
         self._height = round(self._height, 1)
 
     def aging(self, days: int) -> None:
+        if (days < 0):
+            print("invalid input into aging")
+            return
         self._age += days
 
     def creation(self) -> None:
@@ -87,7 +93,7 @@ class Tree(Plant):
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float, age: int,
-                 harvest_season: str, nv: int) -> None:
+                 harvest_season: str) -> None:
         super().__init__(name, height, age)
         self.harvest_season = harvest_season
         self.nv = 0
@@ -99,17 +105,19 @@ class Vegetable(Plant):
 
     def grow(self, difference: float) -> None:
         super().grow(difference)
-        self.nv += 10
+        if difference > 0:
+            self.nv += 10
 
     def aging(self, days: int) -> None:
         super().aging(days)
-        self.nv += 10
+        if days > 0:
+            self.nv += 10
 
 
 if __name__ == "__main__":
     flower = Flower('Rose', 15.0, 10, 'red', False)
     tree = Tree('Oak', 200.0, 365, 5.0, False)
-    veggie = Vegetable('Tomato', 5.0, 10, 'April', 0)
+    veggie = Vegetable('Tomato', 5.0, 10, 'April')
 
     print("=== Garden Plant Types ===")
     print("=== Flower")
