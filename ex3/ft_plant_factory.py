@@ -7,7 +7,7 @@ class Plant:
     def show(self) -> None:
         print(f"{self.name}: {self.height}cm, {self.age} days old")
 
-    def grow(self, difference: int) -> None:
+    def grow(self, difference: float) -> None:
         self.height += difference
         self.height = round(self.height, 1)
 

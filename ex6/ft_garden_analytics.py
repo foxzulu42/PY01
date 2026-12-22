@@ -29,11 +29,17 @@ class Plant:
         self.stats.count_show()
 
     def grow(self, difference: float) -> None:
+        if (difference < 0):
+            print("invalid input into grow")
+            return
         self._height += difference
         self._height = round(self._height, 1)
         self.stats.count_grow()
 
     def aging(self, days: int) -> None:
+        if (days < 0):
+            print("invalid input into aging")
+            return
         self._age += days
         self.stats.count_age()
 
@@ -154,7 +160,7 @@ class Tree(Plant):
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float, age: int,
-                 harvest_season: str, nv: int) -> None:
+                 harvest_season: str) -> None:
         super().__init__(name, height, age)
         self.harvest_season = harvest_season
         self.nv = 0
@@ -166,11 +172,13 @@ class Vegetable(Plant):
 
     def grow(self, difference: float) -> None:
         super().grow(difference)
-        self.nv += 10
+        if difference > 0:
+            self.nv += 10
 
     def aging(self, days: int) -> None:
         super().aging(days)
-        self.nv += 10
+        if days > 0:
+            self.nv += 10
 
 
 def show_stats(plant: Plant) -> None:
