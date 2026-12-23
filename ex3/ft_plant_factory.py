@@ -1,18 +1,25 @@
 class Plant:
-    def __init__(self, name: str, height: float, age: int) -> None:
+    def __init__(self, name: str, height: float, plant_age: int) -> None:
         self.name = name
         self.height = height
-        self.age = age
+        self.plant_age = plant_age
+        self.total_growth: float = 0
 
     def show(self) -> None:
-        print(f"{self.name}: {self.height}cm, {self.age} days old")
+        print(f"{self.name}: {self.height}cm, {self.plant_age} days old")
 
-    def grow(self, difference: float) -> None:
-        self.height += difference
-        self.height = round(self.height, 1)
+    def grow(self, days: int) -> None:
+        for _ in range (days):
+            if self.plant_age < 20:
+                self.height = round((self.height + 0.8), 1)
+                self.total_growth = round((self.total_growth + 0.8), 1)
+            else:
+                self.height = round((self.height + 0.2), 1)
+                self.total_growth = round((self.total_growth + 0.2), 1)
 
-    def aging(self, days: int) -> None:
-        self.age += days
+    def age(self, days: int) -> None:
+        for _ in range (days):
+            self.plant_age += 1
 
     def creation(self) -> None:
         print("Created: ", end="")
