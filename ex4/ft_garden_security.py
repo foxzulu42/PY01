@@ -18,7 +18,6 @@ class Plant:
             else:
                 self._height = round((self._height + 0.2), 1)
                 self.total_growth = round((self.total_growth + 0.2), 1)
-        print("your mom")
 
     def age(self, days: int) -> None:
         for _ in range (days):
@@ -33,15 +32,18 @@ class Plant:
             print("Height update rejected")
             return
         self._height = height
+        print(f"Height updated: {self.get_height()}cm")
 
     def get_height(self) -> float:
         return self._height
-
+    
     def set_age(self, plant_age: int) -> None:
         if plant_age < 0:
             print(f"{self.name}: Error, age can't be nagative", end='\n')
             print("Age update rejected")
+            return
         self._plant_age = plant_age
+        print(f"Age updated: {self.get_age()} days")
 
     def get_age(self) -> int:
         return self._plant_age
@@ -57,11 +59,11 @@ if __name__ == "__main__":
     rose.creation()
     rose.show()
     print()
-    rose.grow(-5)
-    rose.age(-5)
+    rose.grow(25)
+    rose.set_age(25)
     print()
-    rose.grow(-3)
-    rose.age(-8)
+    rose.set_height(-25)
+    rose.set_age(-25)
     print()
     rose.current()
     rose.show()
